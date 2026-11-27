@@ -1,0 +1,47 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Guia Thoughtful Machine Learning with Python</title><style>
+@page{size:A4;margin:16mm 15mm 18mm 15mm}html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font-family:"Segoe UI",Calibri,Arial,sans-serif;color:#1f2933;font-size:11pt;line-height:1.55;margin:0}
+.pg{break-after:page}.capa{height:250mm;display:flex;flex-direction:column;justify-content:center;
+background:linear-gradient(160deg,#2f2a6b,#2f7d6d);color:#fff;border-radius:10px;padding:0 16mm}
+.capa .tag{letter-spacing:.2em;text-transform:uppercase;font-size:10pt;opacity:.85}
+.capa h1{font-size:30pt;margin:4mm 0 2mm;line-height:1.15}.capa h2{font-weight:400;font-size:15pt;color:#fff;border:0;margin:0 0 10mm}
+.capa .lema{font-size:13pt;border-left:4px solid #9fe0c9;padding-left:5mm;max-width:145mm}
+h2{color:#2f2a6b;font-size:18pt;margin:0 0 4mm;padding-bottom:2mm;border-bottom:2px solid #e6eef6}
+h3{color:#2f2a6b;font-size:13pt;margin:6mm 0 2mm}code{font-family:Consolas,monospace;font-size:9.3pt;background:#f2f5f8;padding:0 4px;border-radius:3px}
+kbd{border:1px solid #c9d2db;border-bottom-width:2px;border-radius:4px;padding:0 5px;font-size:9.5pt}
+.passo{display:flex;gap:4mm;margin:0 0 3.5mm;break-inside:avoid}.n{flex:0 0 9mm;height:9mm;border-radius:50%;background:#2f2a6b;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}
+.box{border-radius:7px;padding:3mm 5mm;margin:3mm 0;break-inside:avoid}.dica{background:#e8f5ee;border-left:4px solid #2e7d5b}.aviso{background:#fff5df;border-left:4px solid #a86b00}
+table{border-collapse:collapse;width:100%;font-size:9.8pt;margin:2mm 0}th{background:#2f2a6b;color:#fff;text-align:left;padding:2mm}
+td{padding:1.6mm 2mm;border-bottom:1px solid #e3e8ee;vertical-align:top}tr:nth-child(even) td{background:#f7f9fb}.p{color:#5b6b7a;font-size:9pt}
+.linha{display:flex;gap:3mm;margin:2mm 0}.min{flex:0 0 22mm;font-weight:700;color:#2f7d6d}
+</style></head><body>
+<section class="pg capa"><div class="tag">Guia de estudos · trilha prática</div>
+<h1>Thoughtful Machine Learning with Python</h1><h2>Matthew Kirk (edição em inglês) — cada algoritmo nasce de um teste no pytest</h2>
+<p class="lema">Menos leitura, mais construção: no time do Rango Testado, nenhum modelo entra sem testes. Você escreve primeiro o teste que falha e depois o algoritmo do zero (KNN, Naive Bayes, árvore ID3, HMM com Viterbi, rede neural com backprop verificado, k-means) e testa o comportamento dos modelos, não só a acurácia.</p></section>
+
+<section class="pg"><h2>1. Como a trilha funciona</h2>
+<div class="passo"><div class="n">1</div><div><b>Missão</b>: o topo de cada caderno diz o que você vai construir e por quê.</div></div>
+<div class="passo"><div class="n">2</div><div><b>Leitura essencial (opcional)</b>: só as seções que importam, com a página do PDF em inglês. Leia quando um passo gerar dúvida, não antes.</div></div>
+<div class="passo"><div class="n">3</div><div><b>Passos</b>: uma explicação curta e uma célula vazia. Digite, rode com <kbd>Shift</kbd>+<kbd>Enter</kbd> e veja o resultado.</div></div>
+<div class="passo"><div class="n">4</div><div><b>Módulos do projeto</b>: os passos com <code>%%writefile</code> gravam arquivos em <code>meu_tdd/</code>. Os capítulos seguintes importam esses arquivos, então faça na ordem.</div></div>
+<div class="passo"><div class="n">5</div><div><b>Gabarito</b> em <code>resolvidos/</code>, com o mesmo passo pronto. Travou por mais de 10 minutos? Olhe, entenda e digite de novo sem copiar.</div></div>
+<h3>O ritmo vermelho → verde</h3><p>Cada missão segue o mesmo ciclo: você escreve o arquivo de testes, roda e vê falhar (vermelho), escreve o módulo e roda de novo (verde). A função <code>rodar_testes("PKG/test_x.py")</code> chama o pytest e mostra o resultado no caderno. Depois disso, o módulo é usado nos dados do projeto.</p><div class='box aviso'>Os testes ficam dentro do seu pacote (<code>meu_tdd/test_*.py</code>). Se um teste vermelho já aparecer verde, é porque o módulo existe de uma execução anterior: tudo certo.</div>
+<h3>Primeira vez</h3>
+<div class="passo"><div class="n">1</div><div>Abra o VS Code pelo atalho <b>Projetos e Estudos</b> e entre na pasta <code>thoughtful_ml</code>.</div></div>
+<div class="passo"><div class="n">2</div><div>Abra <code>praticar/cap01_…ipynb</code>, clique em <b>Select Kernel</b> e escolha o <b>.venv</b> desta pasta.</div></div>
+<div class="passo"><div class="n">3</div><div>Rode a Preparação. Deve aparecer <i>Pronto. Python 3.12 | seu pacote: meu_tdd</i>.</div></div>
+</section>
+
+<section class="pg"><h2>2. Mapa da trilha (54 passos)</h2>
+<table><tr><th>Cap.</th><th>Missão e entrega</th><th>Passos</th><th>Módulos</th></tr><tr><td>1</td><td><b>Software provavelmente aproximadamente correto</b><br><span class='p'>os módulos <code>meu_tdd/frete.py</code> e <code>meu_tdd/qualidade.py</code>, cada um com o seu arquivo de testes passando no pytest.</span></td><td>7</td><td><code>test_frete.py<br>frete.py<br>test_qualidade.py<br>qualidade.py</code></td></tr><tr><td>2</td><td><b>K vizinhos mais próximos, com testes</b><br><span class='p'>o módulo <code>meu_tdd/knn.py</code> (distâncias, KNN regressor e escolha de K) com testes, e o erro em reais por valor de K.</span></td><td>6</td><td><code>test_knn.py<br>knn.py</code></td></tr><tr><td>3</td><td><b>Naive Bayes: um filtro de spam testado</b><br><span class='p'>o módulo <code>meu_tdd/bayes.py</code> (Naive Bayes multinomial com pseudocontagem e log) com testes, e a curva de limiar do filtro.</span></td><td>6</td><td><code>test_bayes.py<br>bayes.py</code></td></tr><tr><td>4</td><td><b>Árvores de decisão e florestas: o cogumelo venenoso</b><br><span class='p'>o módulo <code>meu_tdd/arvore.py</code> (entropia, ganho de informação e árvore ID3 com poda) com testes, e as regras do cogumelo venenoso.</span></td><td>6</td><td><code>test_arvore.py<br>arvore.py</code></td></tr><tr><td>5</td><td><b>Modelos ocultos de Markov: etiquetar palavras</b><br><span class='p'>o módulo <code>meu_tdd/hmm.py</code> (estimação com suavização, forward e Viterbi em log) com testes, e um etiquetador que resolve a ambiguidade de &quot;entrega&quot;.</span></td><td>6</td><td><code>test_hmm.py<br>hmm.py</code></td></tr><tr><td>6</td><td><b>Máquinas de vetores de suporte: sentimento com testes de comportamento</b><br><span class='p'>o módulo <code>meu_tdd/sentimento.py</code> (pipeline TF-IDF + LinearSVC e agregação com intervalo) com testes de comportamento, e o ranking dos restaurantes.</span></td><td>6</td><td><code>test_sentimento.py<br>sentimento.py</code></td></tr><tr><td>7</td><td><b>Redes neurais do zero: lógica, retropropagação e idiomas</b><br><span class='p'>o módulo <code>meu_tdd/rede.py</code> (rede de uma camada oculta com backprop verificado numericamente) com testes, e um detector de idioma.</span></td><td>5</td><td><code>test_rede.py<br>rede.py</code></td></tr><tr><td>8</td><td><b>Clustering: coortes de clientes sem rótulo</b><br><span class='p'>o módulo <code>meu_tdd/agrupamento.py</code> (k-means do zero e pureza contra rótulos) com testes, e as coortes de clientes descritas.</span></td><td>6</td><td><code>test_agrupamento.py<br>agrupamento.py</code></td></tr><tr><td>9</td><td><b>Melhorar modelos: dados melhores, transformações e conjuntos</b><br><span class='p'>o módulo <code>meu_tdd/melhorar.py</code> (pipeline sem vazamento, seleção de atributos e comparação de conjuntos) com o teste de vazamento, e o quadro final dos algoritmos.</span></td><td>6</td><td><code>test_melhorar.py<br>melhorar.py</code></td></tr></table></section>
+
+<section class="pg"><h2>3. Rotina de 60 minutos</h2>
+<div class="linha"><div class="min">0–5 min</div><div>Rode a Preparação e releia o Fechamento da última sessão.</div></div>
+<div class="linha"><div class="min">5–45 min</div><div>Faça 2 a 4 passos. Antes de rodar, escreva numa linha o que você espera que aconteça e compare com o resultado.</div></div>
+<div class="linha"><div class="min">45–55 min</div><div>Mude um parâmetro e veja o efeito no resultado.</div></div>
+<div class="linha"><div class="min">55–60 min</div><div>Preencha o Fechamento e faça commit + Sync no VS Code.</div></div>
+<h3>Para ir além (desafios)</h3>
+<ul><li>No cap. 2, escreva um teste que garanta que o KNN com pesos pela distância nunca devolve um preço fora do intervalo dos vizinhos, e implemente os pesos.</li><li>No cap. 5, implemente o forward-backward completo e teste que as probabilidades a posteriori de cada posição somam 1.</li><li>No cap. 6, acrescente um teste de invariância a sinônimos ("boa" e "ótima") e veja se o modelo passa.</li><li>No cap. 8, implemente o k-means++ e teste que ele nunca é pior, em média, que o início aleatório.</li></ul>
+<div class="box dica">Livro: <code>Downloads/Telegram Desktop/Thoughtful_machine_learning_with_Python_a_test_driven_approach_by.pdf</code>. As páginas indicadas nos cadernos são as do PDF.</div>
+</section>
+</body></html>
